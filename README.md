@@ -1,6 +1,6 @@
 # AIDA Docs — React + Python Example
 
-ตัวอย่างการเชื่อมต่อ [AIDA Docs](https://aidadocs.ekasarn.com) เข้ากับแอปของคุณ
+A ready-to-run example for integrating [AIDA Docs](https://aidadocs.ekasarn.com) into your web application.
 
 **Frontend:** React + TypeScript + Vite
 **Backend:** Python + FastAPI
@@ -26,10 +26,10 @@
               └────────────────────────────┘
 ```
 
-1. ผู้ใช้อัปโหลดไฟล์ผ่าน Frontend → Backend เก็บไฟล์ + สร้าง editor config
-2. Frontend โหลด AIDA Docs script แล้วเปิด editor ด้วย config
-3. AIDA Docs server ดาวน์โหลดไฟล์จาก `document.url` (backend ของคุณ)
-4. ผู้ใช้แก้ไข → AIDA Docs POST ไฟล์ที่แก้ไขกลับมาที่ `callbackUrl`
+1. User uploads a file via Frontend → Backend stores it and creates an editor config
+2. Frontend loads the AIDA Docs script and opens the editor with the config
+3. AIDA Docs server downloads the file from `document.url` (your backend)
+4. User edits → AIDA Docs POSTs the edited file back to your `callbackUrl`
 
 ## Quick Start
 
@@ -56,27 +56,27 @@ npm install
 cp .env.example .env
 ```
 
-แก้ไขไฟล์ `.env`:
+Edit the `.env` file:
 
 ```
 AIDADOCS_HOST=https://aidadocs.ekasarn.com
 AIDADOCS_LICENSE_KEY=your-license-key-here
-API_PUBLIC_URL=https://xxxx.ngrok-free.app   # ← จาก step 3
+API_PUBLIC_URL=https://xxxx.ngrok-free.app   # ← from step 3
 ```
 
 ### 3. Start ngrok (Development)
 
-เนื่องจาก AIDA Docs server ต้อง HTTP request มาที่ backend ของคุณ แต่ backend รันบน localhost — ใช้ ngrok สร้าง tunnel:
+AIDA Docs server needs to make HTTP requests to your backend, but your backend runs on localhost. Use ngrok to create a public tunnel:
 
 ```bash
 ngrok http 8000
 ```
 
-คัดลอก URL ที่ได้ (เช่น `https://xxxx-xx-xx.ngrok-free.app`) ไปใส่ `API_PUBLIC_URL` ใน `.env`
+Copy the URL you get (e.g. `https://xxxx-xx-xx.ngrok-free.app`) and set it as `API_PUBLIC_URL` in your `.env`
 
 ### 4. Run
 
-เปิด 2 terminal:
+Open 2 terminals:
 
 ```bash
 # Terminal 1 — Backend
@@ -93,7 +93,7 @@ npm run dev
 
 ### 5. Use
 
-เปิด http://localhost:3000 → อัปโหลดไฟล์ → Editor จะเปิดขึ้นมา
+Open http://localhost:3000 → Upload a file → The editor will open
 
 ## Project Structure
 
@@ -116,20 +116,20 @@ npm run dev
 ## Key Concepts
 
 ### Document URL (`document.url`)
-URL ที่ AIDA Docs server จะ GET ไฟล์เอกสารของคุณ — ต้องเข้าถึงได้จากภายนอก (ไม่ใช่ localhost)
+The URL where AIDA Docs server will GET your document file — must be publicly accessible (not localhost).
 
 ### Callback URL (`callbackUrl`)
-URL ที่ AIDA Docs server จะ POST แจ้งสถานะ + ส่งไฟล์ที่แก้ไขกลับมา — ต้องเข้าถึงได้จากภายนอกเช่นกัน
+The URL where AIDA Docs server will POST status updates and the edited file — must also be publicly accessible.
 
 ### Document Key (`document.key`)
-ระบุ editing session — **ต้องเปลี่ยนทุกครั้งที่บันทึก** ไม่งั้น editor จะแสดงเวอร์ชันที่ cache ไว้
+Identifies an editing session — **must change after each save**. Otherwise the editor will show the cached version instead of the newly saved file.
 
 ### License Domain
-เมื่อซื้อ license ลงทะเบียนโดเมนเป็น `localhost` สำหรับ dev — AIDA Docs ตรวจสอบจาก browser Origin header ซึ่งมาจาก frontend (localhost:3000)
+When purchasing a license, register the domain as `localhost` for development. AIDA Docs validates the browser's Origin header, which comes from the frontend (localhost:3000).
 
 ## API Documentation
 
-อ่านเอกสาร API ฉบับเต็มได้ที่: https://aidadocs.ekasarn.com/docs.html
+Full API documentation: https://aidadocs.ekasarn.com/docs.html
 
 ## License
 
